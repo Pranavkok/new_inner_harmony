@@ -1658,10 +1658,7 @@ body[data-blueprint="empowered"] .prose-visual--empowered {
 .footer-logo img {
     display: block;
     width: 100%;
-    /* Omit the transparent space below the tagline. */
-    aspect-ratio: 1545 / 1680;
-    object-fit: cover;
-    object-position: top;
+    height: auto;
 }
 .footer-brand > p {
     color: rgba(255, 238, 208, 0.7);

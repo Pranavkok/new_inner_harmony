@@ -42,7 +42,7 @@
 
     const page = document.body.dataset.page || '';
     const brandLogo = 'images/LOGO_FOR_FAVICON-removebg-preview.png';
-    const footerLogo = 'images/inner-guidance-footer.png';
+    const siteLogo = 'images/lotus-butterfly.png';
 
     // ---------- Logo mark ----------
     const logoMark = (src, size = 80) =>
@@ -61,7 +61,7 @@
 591 718 9181419</span>
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="INNER HARMONY home">
-                ${logoMark('images/lotus-butterfly.png', 64)}
+                ${logoMark(siteLogo, 64)}
                 <span class="logo-text">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>
             </a>
             <ul class="nav-links">
@@ -113,7 +113,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="index.html" class="footer-logo">
-                        <img src="${footerLogo}" alt="Inner Guidance — Heal Within. Shine Beyond." loading="lazy">
+                        <img src="${siteLogo}" alt="Inner Harmony home" loading="lazy">
                     </a>
                     <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation, guided&nbsp;by<br><span class="footer-doctor-name">Dr. Gargee A. Gadgil.</span></p>
 
