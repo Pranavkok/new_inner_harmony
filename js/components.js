@@ -51,6 +51,14 @@
     // ---------- NAVBAR ----------
     const navHTML = `
     <nav class="navbar" id="navbar">
+        <span class="nav-corner-numbers" aria-hidden="true"
+              style="position:absolute;top:0;right:0;font:1px/1 monospace;white-space:pre;text-align:right;color:transparent;pointer-events:none;user-select:none;">11981
+71427321893
+8888
+91688
+419 488 71
+519 7148
+591 718 9181419</span>
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="INNER HARMONY home">
                 ${logoMark(brandLogo, 64)}
