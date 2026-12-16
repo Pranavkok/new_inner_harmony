@@ -103,7 +103,7 @@
             gsap.set(cursor, { x: cx - 3.5, y: cy - 3.5 });
             gsap.set(follower, { x: fx - 19, y: fy - 19 });
         });
-        const hoverables = 'a, button, .btn, .service-card, .pillar-card, .faq-q, .magnetic';
+        const hoverables = 'a, button, .btn, .service-card, .pillar-card, .faq-q, .as-card, .magnetic';
         document.querySelectorAll(hoverables).forEach(el => {
             el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); follower.classList.add('hover'); });
             el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); follower.classList.remove('hover'); });
@@ -165,14 +165,19 @@
 
             if (breadcrumb) tl.from(breadcrumb, { y: 20, opacity: 0, duration: 0.7 }, 0);
             if (h1) {
+                // Split per word (real spaces between) so long titles can wrap on mobile
+                const charify = (text) => text.split(/(\s+)/).map(part => {
+                    if (/^\s+$/.test(part)) return ' ';
+                    if (!part) return '';
+                    return `<span class="hero-word">${part.split('').map(ch => `<span class="hero-char">${ch}</span>`).join('')}</span>`;
+                }).join('');
                 const titleHTML = h1.innerHTML;
-                h1.innerHTML = titleHTML.replace(/(<em>.*?<\/em>|[^<]+)/g, (match) => {
-                    if (match.startsWith('<em')) return match;
-                    return match.split('').map(ch => `<span class="hero-char">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+                h1.innerHTML = titleHTML.replace(/(<br\s*\/?>|<em>.*?<\/em>|[^<]+)/g, (match) => {
+                    if (match.startsWith('<em') || match.startsWith('<br')) return match;
+                    return charify(match);
                 });
                 h1.querySelectorAll('em').forEach(em => {
-                    em.innerHTML = em.textContent.split('').map(ch =>
-                        `<span class="hero-char">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+                    em.innerHTML = charify(em.textContent);
                 });
                 tl.from(h1.querySelectorAll('.hero-char'), {
                     y: -80, opacity: 0, rotateZ: () => gsap.utils.random(-8, 8),
@@ -232,10 +237,10 @@
     // Skip cards handled by page-specific animations.js
     const bp = document.body.dataset.blueprint;
     if (bp !== 'heal' && bp !== 'home') richReveal('.service-card', { y: 60, stagger: 0.1 });
-    if (bp !== 'heal' && bp !== 'career') richReveal('.pillar-card', { y: 60, rotation: 3, stagger: 0.14 });
+    if (bp !== 'heal' && bp !== 'career') richReveal('.pillar-card', { y: 60, rotation: 3, stagger: 0.14, start: 'top 100%' });
     if (bp !== 'approach') richReveal('.step-card', { y: 60, stagger: 0.14 });
     richReveal('.testimonial-card', { y: 50, stagger: 0.14 });
-    if (bp !== 'career') richReveal('.audience-card', { y: 40, stagger: 0.09 });
+    if (bp !== 'career') richReveal('.audience-card', { y: 40, stagger: 0.09, start: 'top 100%' });
     batchReveal('.feature-list li', { opacity: 0, x: -20 }, { opacity: 1, x: 0, stagger: 0.07 }, { start: 'top 90%' });
 
     // ---------- split-content sections ----------
@@ -290,9 +295,9 @@
                     ease: 'none',
                     scrollTrigger: { trigger: band, start: 'top top', end: '+=60%', scrub: 0.5 },
                 });
-                const mark = band.querySelector('.quote-mark');
-                if (mark) {
-                    gsap.to(mark, {
+                const marks = band.querySelectorAll('.quote-mark');
+                if (marks.length) {
+                    gsap.to(marks, {
                         y: 30, opacity: 0.2,
                         ease: 'none',
                         scrollTrigger: { trigger: band, start: 'top top', end: '+=60%', scrub: 0.5 },
@@ -327,17 +332,7 @@
 
     // ---------- marquee scroll-scrub speed ----------
     if (hasGSAP && !reduced) {
-        const marqueeTrack = document.querySelector('.marquee-track');
-        if (marqueeTrack) {
-            let velocity = 0;
-            ScrollTrigger.create({
-                onUpdate: (self) => { velocity = Math.abs(self.getVelocity()); },
-            });
-            gsap.ticker.add(() => {
-                const speed = 1 + Math.min(velocity / 800, 2.5);
-                marqueeTrack.style.animationDuration = `${38 / speed}s`;
-            });
-        }
+        // Disabled fast scrub on scroll
     }
 
     // ---------- FAQ accordion ----------
@@ -368,10 +363,37 @@
             const btn = form.querySelector('button[type="submit"]');
             const label = btn.textContent;
             btn.textContent = 'Sending…'; btn.disabled = true;
+
+            // Build the shared message body
+            let bodyLines = `Hello Dr. Gargee,\n\nI would like to connect.\n\nName: ${data.name}\nEmail: ${data.email}`;
+            if (data.phone) bodyLines += `\nPhone: ${data.phone}`;
+            if (data.service && data.service !== "I'm not sure yet, please guide me") bodyLines += `\nInterested in: ${data.service}`;
+            bodyLines += `\n\nMessage:\n${data.message}`;
+
+            // WhatsApp (formatted with bold markers)
+            let waText = `Hello Dr. Gargee,\n\nI would like to connect.\n\n*Name:* ${data.name}\n*Email:* ${data.email}`;
+            if (data.phone) waText += `\n*Phone:* ${data.phone}`;
+            if (data.service && data.service !== "I'm not sure yet, please guide me") waText += `\n*Interested in:* ${data.service}`;
+            waText += `\n\n*Message:*\n${data.message}`;
+
+            const isEmail = data.channel === 'email';
+
             setTimeout(() => {
-                showMsg('Thank you for reaching out. Dr. Gargee will personally get back to you soon.', 'success');
-                form.reset(); btn.textContent = label; btn.disabled = false;
-            }, 1300);
+                if (isEmail) {
+                    const emailAddr = window.SITE ? window.SITE.email : 'drgargee.heals@gmail.com';
+                    const subject = `Website Enquiry from ${data.name}`;
+                    const mailtoUrl = `mailto:${emailAddr}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+                    window.location.href = mailtoUrl;
+                    showMsg('Opening your email app…', 'success');
+                } else {
+                    const waPhone = window.SITE ? window.SITE.whatsapp : '919152155022';
+                    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
+                    window.open(waUrl, '_blank');
+                    showMsg('Opening WhatsApp…', 'success');
+                }
+                form.reset();
+                btn.textContent = label; btn.disabled = false;
+            }, 500);
         });
         function showMsg(text, type) {
             let el = form.querySelector('.form-message');

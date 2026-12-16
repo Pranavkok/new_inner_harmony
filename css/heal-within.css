@@ -1,0 +1,749 @@
+/* ==========================================================================
+   HEAL WITHIN — "The Reading"
+   Bespoke experience for body[data-blueprint="heal"]. Loaded ONLY on
+   heal-within.html. Uses the site's cream/blush palette with the supplied
+   light-magenta tarot back as the focused accent.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. TAROT CARD — shared flip mechanic
+   Most cards retain the back-to-artwork story. The three-card spread starts
+   on its artwork and turns to reflection prompts on the reverse face.
+-------------------------------------------------------------------------- */
+body[data-blueprint="heal"] {
+    --accent: #902769;
+    --accent-soft: #b76392;
+    --orb-color: rgba(144, 39, 105, 0.2);
+    --visual-glow: rgba(201, 160, 111, 0.28);
+    --gold: #b78335;
+    --hw-card-back-magenta: #902769;
+}
+
+.hw-card {
+    perspective: 1400px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+}
+.hw-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 8px; border-radius: 16px; }
+
+.hw-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s var(--ease);
+}
+
+.hw-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+.hw-face--front { transform: rotateY(0deg); }
+.hw-face--back  { transform: rotateY(180deg); }
+
+/* ----- FRONT (revealed) face ----- */
+.hw-face--front {
+    padding: 2.4rem 1.6rem;
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 238, 208, 0.18), transparent 60%),
+        linear-gradient(160deg, #ffffff 0%, var(--cream) 55%, var(--cream-2) 100%);
+    border: 1px solid rgba(201, 160, 111, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    color: var(--text);
+}
+.hw-face--front::before {
+    /* inner gilt frame */
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(201, 160, 111, 0.45);
+    border-radius: 11px;
+    pointer-events: none;
+}
+.hw-card-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--rosewood);
+    margin-bottom: 0.9rem;
+}
+.hw-card-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    background: radial-gradient(circle at 50% 40%, rgba(139, 122, 184, 0.18), transparent 70%);
+    margin-bottom: 1.1rem;
+}
+.hw-face--front h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+}
+.hw-face--front p {
+    font-size: 0.96rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    max-width: 22ch;
+}
+
+/* ----- FRONT with tarot artwork (spread cards) ----- */
+.hw-face--art {
+    padding: 0;
+    background-color: #68434f;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.hw-face--art::before { content: none; }
+.hw-art--fool     { background-image: url('../images/TAROT%20IMAGES/The%20Fool%20-%20Matched%20Numbered.png'); }
+.hw-art--magician { background-image: url('../images/TAROT%20IMAGES/The%20Magician%20-%20Matched.png'); }
+.hw-art--empress  { background-image: url('../images/TAROT%20IMAGES/The%20Empress%20-%20Matched.png'); }
+.hw-art--hero {
+    background-color: #68434f;
+    background-image: url('../images/TAROT%20IMAGES/MAIN%20TAROT%20IMAGE.png');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* ----- BACK (face-down) — classic tarot back ----- */
+.hw-face--back {
+    background-color: var(--hw-card-back-magenta);
+    background-image: url('../images/Back%20of%20the%20tarot%20card%20-%20Magenta%20%20%23902769.png');
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-blend-mode: normal;
+    border: 1px solid rgba(201, 160, 111, 0.7);
+}
+.hw-face--back .hw-back-art {
+    display: none;
+}
+.hw-back-art {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(201, 160, 111, 0.55);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(201, 160, 111, 0.10) 0 2px, transparent 2px 12px),
+        repeating-linear-gradient(-45deg, rgba(201, 160, 111, 0.10) 0 2px, transparent 2px 12px);
+}
+.hw-back-art::before,
+.hw-back-art::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(201, 160, 111, 0.5);
+    border-radius: 50%;
+}
+.hw-back-art::before { width: 58%; aspect-ratio: 1; }
+.hw-back-art::after  { width: 34%; aspect-ratio: 1; }
+.hw-back-art--sm { inset: 8px; }
+.hw-star-glyph {
+    position: relative;
+    z-index: 2;
+    font-size: 1.6rem;
+    color: var(--gold);
+    text-shadow: 0 0 14px rgba(201, 160, 111, 0.7);
+}
+
+/* JS-enabled cards begin face-down and turn forward to their artwork. */
+body.hw-js .hw-card--hero .hw-card-inner,
+body.hw-js .hw-card--mirror .hw-card-inner,
+body.hw-js .hw-card--mini .hw-card-inner { transform: rotateY(180deg); }
+body.hw-js .hw-card.is-flipped .hw-card-inner { transform: rotateY(360deg); }
+body.hw-js .hw-card--spread .hw-card-inner { transform: rotateY(0deg); }
+body.hw-js .hw-card--spread.is-flipped .hw-card-inner { transform: rotateY(180deg); }
+
+/* The scrub-driven mirror is controlled by GSAP without a competing transition. */
+body.hw-js .hw-card--mirror .hw-card-inner { transition: none; }
+
+.hw-flip-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 94px;
+    margin: 16px auto 0;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 999px;
+    background: #5b3a44;
+    color: #fffaf3;
+    font: 700 0.72rem/1 var(--font-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(91, 58, 68, 0.45);
+    transition: color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.hw-flip-trigger:hover,
+.hw-flip-trigger[aria-pressed="true"] { background: var(--accent); color: #fffaf3; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(144, 39, 105, 0.5); }
+.hw-flip-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* --------------------------------------------------------------------------
+   0b. NAVBAR OVER LIGHT HERO
+-------------------------------------------------------------------------- */
+body[data-blueprint="heal"] .navbar:not(.scrolled) .logo-text { color: var(--ink); }
+body[data-blueprint="heal"] .navbar:not(.scrolled) .logo-text small { color: var(--muted); }
+body[data-blueprint="heal"] .navbar:not(.scrolled) .nav-links > li > a { color: var(--ink); }
+body[data-blueprint="heal"] .navbar:not(.scrolled) .nav-links > li > a::after { background: var(--accent); }
+body[data-blueprint="heal"] .navbar:not(.scrolled) .nav-links > li > a:hover,
+body[data-blueprint="heal"] .navbar:not(.scrolled) .nav-links > li > a.active { color: var(--accent); }
+body[data-blueprint="heal"] .navbar:not(.scrolled) .nav-cta {
+    background: var(--accent);
+    color: #fffaf3 !important;
+}
+body[data-blueprint="heal"] .navbar:not(.scrolled) .nav-cta:hover { background: var(--rosewood); }
+body[data-blueprint="heal"] .navbar:not(.scrolled) .hamburger span { background: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   1. HERO — warm, light introduction
+-------------------------------------------------------------------------- */
+.hw-hero {
+    background:
+        radial-gradient(60% 70% at 20% 24%, rgba(252, 219, 216, 0.72) 0%, transparent 68%),
+        radial-gradient(58% 72% at 86% 14%, rgba(255, 238, 208, 0.84) 0%, transparent 66%),
+        linear-gradient(160deg, #fffaf3 0%, var(--cream) 58%, var(--cream-2) 100%);
+}
+.hw-hero {
+    padding: 172px 0 96px;
+    color: var(--ink);
+    overflow: hidden;
+    contain: paint;
+}
+.hw-hero .breadcrumb { color: var(--muted); }
+.hw-hero .breadcrumb a:hover { color: var(--accent); }
+.hw-hero h1 { color: var(--ink); }
+.hw-hero h1 em { color: var(--accent); font-style: italic; }
+.hw-hero .page-hero-sub { color: var(--text-soft); }
+.hw-hero .tm-line { color: var(--rosewood); }
+.hw-hero .orb { opacity: 0.28; mix-blend-mode: normal; }
+.hw-hero-glow {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(144, 39, 105, 0.16) 0%, transparent 66%);
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hw-hero-card {
+    position: relative;
+    z-index: 3;
+    width: clamp(210px, 16vw, 250px);
+    margin: clamp(30px, 5vh, 46px) auto 8px;
+    animation: hw-float 6s ease-in-out infinite;
+}
+@keyframes hw-float {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-16px) rotate(1.5deg); }
+}
+.hw-card--hero { width: 100%; aspect-ratio: 1145 / 1374; }
+.hw-card--hero,
+.hw-card--mirror { cursor: default; }
+.hw-card--hero .hw-card-inner { width: 100%; height: 100%; }
+.hw-card--hero .hw-face { border-radius: 16px; box-shadow: 0 24px 52px rgba(91, 58, 68, 0.2); }
+.hw-card--hero .hw-face--back {
+    background-color: var(--hw-card-back-magenta);
+    background-image: url('../images/Back%20of%20the%20tarot%20card%20-%20Magenta%20%20%23902769.png');
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-blend-mode: normal;
+}
+.hw-card--hero .hw-face--front svg { width: 58%; color: var(--accent); opacity: 0.85; }
+.hw-card--hero .hw-card-num { position: absolute; top: 16px; left: 18px; margin: 0; }
+
+.hw-scroll-cue {
+    position: relative;
+    z-index: 3;
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.hw-scroll-line {
+    width: 1px;
+    height: 46px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: hw-cue 2.4s ease-in-out infinite;
+    transform-origin: top;
+}
+@keyframes hw-cue {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+    50%      { transform: scaleY(1); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Shared ACT scaffolding
+-------------------------------------------------------------------------- */
+.hw-act { position: relative; overflow: hidden; contain: paint; }
+.hw-act-stars { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hw-act-stars .particle { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+
+/* --------------------------------------------------------------------------
+   3. ACT I — THE MIRROR (pinned reveal)
+-------------------------------------------------------------------------- */
+.hw-act--mirror {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(55% 75% at 88% 30%, rgba(252, 219, 216, 0.72) 0%, transparent 70%),
+        linear-gradient(180deg, var(--cream) 0%, #fffaf3 100%);
+}
+.hw-mirror-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 68px;
+    align-items: center;
+    width: 100%;
+}
+.hw-mirror-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 420px;
+}
+.hw-mirror-halo {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(144, 39, 105, 0.14) 0%, transparent 68%);
+    filter: blur(10px);
+}
+.hw-card--mirror { position: relative; z-index: 2; width: 230px; height: 340px; }
+.hw-card--mirror .hw-card-inner { width: 100%; height: 100%; }
+.hw-card--mirror .hw-face { border-radius: 16px; box-shadow: 0 24px 56px rgba(91, 58, 68, 0.18); }
+.hw-face--mirror {
+    background:
+        linear-gradient(155deg, #efe9f5 0%, #d9d2ea 50%, #efe6f2 100%);
+    border: 1px solid rgba(201, 160, 111, 0.6);
+}
+.hw-mirror-glass {
+    position: absolute;
+    inset: 16px;
+    border-radius: 999px 999px 12px 12px;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(201, 160, 111, 0.15) 40%, rgba(74, 61, 107, 0.25) 100%);
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.6), 0 0 0 3px rgba(201, 160, 111, 0.35);
+    overflow: hidden;
+}
+.hw-mirror-glass::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -30%;
+    width: 60%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+    transform: rotate(18deg);
+    animation: hw-shine 5s ease-in-out infinite;
+}
+@keyframes hw-shine {
+    0%, 100% { transform: translateX(-40%) rotate(18deg); opacity: 0; }
+    50%      { transform: translateX(180%) rotate(18deg); opacity: 1; }
+}
+.hw-mirror-word {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--accent);
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.7);
+}
+.hw-mirror-copy .eyebrow { color: var(--accent); }
+.hw-mirror-copy .eyebrow::before { background: var(--gold); }
+.hw-mirror-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 500;
+    line-height: 1.16;
+    color: var(--ink);
+    margin: 14px 0 22px;
+}
+.hw-mirror-title em { font-style: italic; color: var(--accent); }
+.hw-mirror-copy .lead { color: var(--rosewood); }
+.hw-mirror-copy p { color: var(--text-soft); font-size: 1.06rem; margin-bottom: 16px; line-height: 1.85; }
+/* JS: reveal lines are hidden until scrubbed in */
+body.hw-js .hw-reveal-line { opacity: 0; }
+
+/* --------------------------------------------------------------------------
+   4. ACT II — THREE ARTWORK-FIRST REFLECTION CARDS
+-------------------------------------------------------------------------- */
+.hw-act--spread {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    contain: none;
+    padding: 118px 0 132px;
+    background:
+        radial-gradient(58% 42% at 50% 4%, rgba(227, 184, 144, 0.5) 0%, transparent 68%),
+        radial-gradient(34% 40% at 6% 60%, rgba(168, 117, 128, 0.11) 0%, transparent 72%),
+        radial-gradient(34% 40% at 94% 60%, rgba(139, 122, 184, 0.1) 0%, transparent 72%),
+        linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+}
+.hw-act--spread::before,
+.hw-act--spread::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+}
+.hw-act--spread::before {
+    top: 58px;
+    left: 50%;
+    width: min(1120px, 90vw);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(201, 160, 111, 0.32) 18%, rgba(201, 160, 111, 0.65) 50%, rgba(201, 160, 111, 0.32) 82%, transparent);
+}
+.hw-act--spread::after {
+    inset: 0;
+    opacity: 0.12;
+    background-image: radial-gradient(circle, rgba(201, 160, 111, 0.75) 0 1px, transparent 1.5px);
+    background-position: 0 0, 20px 20px;
+    background-size: 96px 96px;
+    mask-image: linear-gradient(90deg, #000, transparent 24%, transparent 76%, #000);
+}
+.hw-act--spread .hw-sticky { position: relative; z-index: 1; width: 100%; }
+.hw-spread-head { text-align: center; max-width: 760px; margin: 0 auto 68px; padding: 0 26px; }
+.hw-spread-head .eyebrow { color: var(--rosewood); }
+.hw-spread-head .section-title { margin-bottom: 18px; }
+.hw-spread-head .section-subtitle { max-width: 570px; margin: 0 auto; }
+.hw-spread-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 292px));
+    gap: clamp(30px, 4vw, 62px);
+    justify-content: center;
+    align-items: start;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 22px 34px 0;
+}
+.hw-spread-rail::before {
+    content: '';
+    position: absolute;
+    top: 33%;
+    left: 9%;
+    right: 9%;
+    height: 1px;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(201, 160, 111, 0.65) 15%, rgba(201, 160, 111, 0.26) 50%, rgba(201, 160, 111, 0.65) 85%, transparent);
+    box-shadow: 0 0 22px rgba(201, 160, 111, 0.32);
+}
+.hw-spread-item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    isolation: isolate;
+}
+.hw-card--spread {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1122 / 1402;
+    border-radius: 20px;
+    transition: transform 0.55s var(--ease);
+}
+.hw-card--spread { cursor: default; }
+.hw-card--spread::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    z-index: -1;
+    border: 1px solid rgba(201, 160, 111, 0.42);
+    border-radius: 26px;
+    opacity: 0.7;
+    transition: inset 0.55s var(--ease), opacity 0.55s var(--ease);
+}
+.hw-card--spread .hw-card-inner { width: 100%; height: 100%; }
+.hw-card--spread .hw-face {
+    border-radius: 19px;
+    box-shadow: 0 0 0 1px rgba(201, 160, 111, 0.32);
+}
+.hw-card--spread .hw-face--art {
+    background-color: #fff8ed;
+    background-size: 100% 100%;
+}
+.hw-spread-item > .hw-flip-trigger { flex: 0 0 auto; }
+.hw-spread-prompts {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding: 29px 24px 24px;
+    overflow: hidden;
+    border: 1px solid rgba(201, 160, 111, 0.36);
+    border-radius: 19px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 248, 238, 0.82)),
+        var(--cream);
+    box-shadow:
+        0 0 0 1px rgba(201, 160, 111, 0.32),
+        inset 0 0 0 7px rgba(255, 255, 255, 0.28);
+}
+.hw-spread-prompts::before {
+    content: '\2726';
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 0.68rem;
+}
+.hw-spread-prompts::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid rgba(201, 160, 111, 0.18);
+    border-radius: 12px;
+}
+.hw-spread-prompts > * {
+    position: relative;
+    z-index: 1;
+}
+.hw-approach-header {
+    display: block;
+    margin-bottom: 10px;
+    text-align: center;
+    color: var(--ink);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+.hw-spread-index,
+.hw-prompts-label {
+    display: block;
+    text-align: center;
+    color: var(--rosewood);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.hw-spread-prompts h3 {
+    margin: 6px 0 17px;
+    text-align: center;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.72rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+.hw-prompts-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.hw-prompts-label::before,
+.hw-prompts-label::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, rgba(201, 160, 111, 0.55));
+}
+.hw-prompts-label::after { transform: scaleX(-1); }
+.hw-prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.hw-prompts li {
+    position: relative;
+    padding: 9px 0 9px 18px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.46;
+}
+.hw-prompts li::before {
+    content: '\2726';
+    position: absolute;
+    top: 1rem;
+    left: 2px;
+    color: var(--gold);
+    font-size: 0.54rem;
+    font-style: normal;
+}
+.hw-prompts li + li {
+    border-top: 1px solid rgba(201, 160, 111, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   5. ACT III — THE DECK (turnable audience)
+-------------------------------------------------------------------------- */
+.hw-act--audience {
+    padding: 80px 0 100px;
+}
+.hw-deck {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+.hw-card--mini { height: 232px; }
+.hw-card--mini .hw-card-inner { width: 100%; height: 100%; }
+.hw-card--mini .hw-face { border-radius: 16px; box-shadow: 0 14px 36px rgba(79, 47, 57, 0.12); }
+.hw-card--mini .hw-face--front { padding: 1.8rem 1.4rem; }
+.hw-card--mini .hw-face--back {
+    background-color: var(--hw-card-back-magenta);
+    background-image: url('../images/mini-tarot-back.jpg');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-blend-mode: luminosity;
+}
+.hw-mini-icon {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rosewood);
+    background: rgba(201, 160, 111, 0.14);
+    margin-bottom: 0.9rem;
+}
+.hw-card--mini strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+}
+.hw-card--mini p { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; max-width: 24ch; }
+
+/* Mini deck keeps its original back-to-front hover/focus/click reveal. */
+body.hw-js .hw-card--mini:hover .hw-card-inner,
+body.hw-js .hw-card--mini:focus-visible .hw-card-inner,
+body.hw-js .hw-card--mini.is-flipped .hw-card-inner { transform: rotateY(360deg); }
+body.hw-js .hw-card--mini { transition: transform 0.4s var(--ease); }
+body.hw-js .hw-card--mini:hover { transform: translateY(-8px); }
+
+/* --------------------------------------------------------------------------
+   6. QUOTE + CTA touch-ups
+-------------------------------------------------------------------------- */
+.hw-quote {
+    background:
+        radial-gradient(65% 90% at 50% 0%, rgba(255, 238, 208, 0.72) 0%, transparent 70%),
+        linear-gradient(160deg, #fffaf3 0%, var(--peach) 100%);
+}
+.hw-quote .container { position: relative; z-index: 1; }
+.hw-quote .quote-mark { color: rgba(183, 131, 53, 0.48); }
+.hw-quote .big-quote { color: var(--ink); }
+.hw-quote .big-quote em { color: var(--gold); }
+.hw-quote .quote-attrib { color: var(--rosewood); }
+.hw-cta { border-top: 1px solid var(--line-soft); }
+/* CTA sits on cream — keep the emphasis word visible (base rule uses light --sand) */
+.hw-cta h2 em { color: var(--rosewood); }
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIVE
+-------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .hw-mirror-grid { gap: 48px; }
+    .hw-spread-rail { gap: clamp(22px, 3vw, 34px); }
+    .hw-spread-prompts { padding: 28px 18px 20px; }
+    .hw-prompts li { font-size: 0.9rem; }
+}
+@media (max-width: 900px) {
+    .hw-hero { padding: 150px 0 76px; }
+    .hw-mirror-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hw-mirror-stage { min-height: 0; }
+    .hw-mirror-copy .lead, .hw-mirror-copy p { max-width: 46ch; margin-left: auto; margin-right: auto; }
+    .hw-mirror-copy .eyebrow { justify-content: center; }
+    .hw-deck { grid-template-columns: repeat(2, 1fr); }
+    .hw-act--mirror, .hw-act--spread { min-height: auto; padding: 90px 0; }
+}
+@media (max-width: 740px) {
+    .hw-act--spread { padding: 92px 0 100px; }
+    .hw-spread-head { margin-bottom: 48px; }
+    .hw-spread-rail { grid-template-columns: minmax(0, 320px); gap: 56px; padding-top: 12px; }
+    .hw-spread-rail::before { display: none; }
+    .hw-spread-prompts { padding: 31px 24px 24px; }
+    .hw-prompts li { font-size: 1rem; }
+}
+@media (max-width: 620px) {
+    .hw-hero { padding: 132px 0 64px; }
+    .hw-hero-card { width: min(190px, 50vw); height: auto; margin-top: 34px; }
+    .hw-hero-glow { width: 380px; height: 380px; }
+    .hw-act--mirror, .hw-act--spread { padding: 76px 0; }
+    .hw-card--mirror { width: 200px; height: 296px; }
+    .hw-mirror-halo { width: 280px; height: 280px; }
+    .hw-spread-head { margin-bottom: 40px; }
+    .hw-deck { grid-template-columns: 1fr; max-width: 360px; }
+    .hw-card--mini { height: 210px; }
+    .hw-act--audience { padding: 64px 0 80px; }
+}
+@media (max-width: 380px) {
+    .hw-prompts li { font-size: 1rem; }
+    .hw-card--mini { height: 196px; }
+}
+
+/* --------------------------------------------------------------------------
+   8. REDUCED MOTION — everything static & face-up
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .hw-hero-card, .hw-scroll-line, .hw-mirror-glass::after { animation: none; }
+    .hw-card-inner { transition: none; }
+}
