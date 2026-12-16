@@ -326,6 +326,7 @@ button { font-family: inherit; }
     align-items: center;
     justify-content: space-between;
 }
+.nav-mark-img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
 .nav-logo { display: flex; align-items: center; gap: 12px; }
 .nav-mark {
     width: 38px; height: 38px;
@@ -1651,15 +1652,9 @@ body[data-blueprint="empowered"] .prose-visual--empowered {
     padding-bottom: 48px;
     border-bottom: 1px solid rgba(255, 238, 208, 0.12);
 }
-.footer-logo {
-    display: block;
-    width: min(120px, 100%);
-}
-.footer-logo img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
+.footer-logo { width: fit-content; max-width: 100%; }
+.footer-logo .logo-text { color: var(--cream); }
+.footer-logo .logo-text small { color: var(--sand); }
 .footer-brand > p {
     color: rgba(255, 238, 208, 0.7);
     font-size: 0.94rem;
@@ -1836,13 +1831,12 @@ body[data-blueprint="empowered"] .prose-visual--empowered {
 @media (max-width: 540px) {
     .container { padding: 0 20px; }
     .nav-container { padding: 0 20px; }
-    .nav-mark-img { width: 48px !important; height: 48px !important; }
+    .nav-mark-img { width: 48px; height: 48px; }
     .logo-text { font-size: 1.15rem; }
     .logo-text small { letter-spacing: 0.24em; }
     .hero-buttons, .cta-buttons { flex-direction: column; align-items: stretch; }
     .hero-buttons .btn, .cta-buttons .btn { justify-content: center; }
     .stat-row { gap: 28px; }
-    .footer-logo { width: min(100px, 100%); }
     .footer-grid { grid-template-columns: 1fr; gap: 36px; }
     .contact-card, .callout { padding: 30px 24px; }
     .footer-bottom { flex-direction: column; text-align: center; }

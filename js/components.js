@@ -42,11 +42,9 @@
 
     const page = document.body.dataset.page || '';
     const brandLogo = 'images/LOGO_FOR_FAVICON-removebg-preview.png';
-    const siteLogo = 'images/lotus-butterfly.png';
-
-    // ---------- Logo mark ----------
-    const logoMark = (src, size = 80) =>
-        `<img src="${src}" alt="INNER HARMONY Logo" class="nav-mark-img" style="width: ${size}px; height: ${size}px; object-fit: contain;">`;
+    const logoContent = `
+        <img src="images/lotus-butterfly.png" alt="" class="nav-mark-img" width="64" height="64">
+        <span class="logo-text">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>`;
 
     // ---------- NAVBAR ----------
     const navHTML = `
@@ -61,8 +59,7 @@
 591 718 9181419</span>
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="INNER HARMONY home">
-                ${logoMark(siteLogo, 64)}
-                <span class="logo-text">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>
+                ${logoContent}
             </a>
             <ul class="nav-links">
                 <li><a href="index.html" data-nav="home">Home</a></li>
@@ -112,8 +109,8 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
-                        <img src="${siteLogo}" alt="Inner Harmony home" loading="lazy">
+                    <a href="index.html" class="nav-logo footer-logo" aria-label="INNER HARMONY home">
+                        ${logoContent}
                     </a>
                     <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation, guided&nbsp;by<br><span class="footer-doctor-name">Dr. Gargee A. Gadgil.</span></p>
 
