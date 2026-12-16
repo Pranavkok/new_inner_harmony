@@ -42,7 +42,7 @@
 
     const page = document.body.dataset.page || '';
     const brandLogo = 'images/LOGO_FOR_FAVICON-removebg-preview.png';
-    const footerLogo = 'images/logo-golden.png';
+    const footerLogo = 'images/inner-guidance-footer.png';
 
     // ---------- Logo mark ----------
     const logoMark = (src, size = 80) =>
@@ -112,9 +112,8 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="nav-logo" style="margin-bottom:6px">
-                        ${logoMark(footerLogo)}
-                        <span class="logo-text" style="color:var(--cream)">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>
+                    <a href="index.html" class="footer-logo">
+                        <img src="${footerLogo}" alt="Inner Guidance — Heal Within. Shine Beyond." loading="lazy">
                     </a>
                     <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation, guided&nbsp;by<br><span class="footer-doctor-name">Dr. Gargee A. Gadgil.</span></p>
 

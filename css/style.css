@@ -1651,8 +1651,18 @@ body[data-blueprint="empowered"] .prose-visual--empowered {
     padding-bottom: 48px;
     border-bottom: 1px solid rgba(255, 238, 208, 0.12);
 }
-.footer-brand .logo-text { color: var(--cream); }
-.footer-brand .logo-text small { color: rgba(255, 238, 208, 0.6); }
+.footer-logo {
+    display: block;
+    width: min(190px, 100%);
+}
+.footer-logo img {
+    display: block;
+    width: 100%;
+    /* Omit the transparent space below the tagline. */
+    aspect-ratio: 1545 / 1680;
+    object-fit: cover;
+    object-position: top;
+}
 .footer-brand > p {
     color: rgba(255, 238, 208, 0.7);
     font-size: 0.94rem;
