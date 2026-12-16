@@ -61,7 +61,7 @@
 591 718 9181419</span>
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="INNER HARMONY home">
-                ${logoMark(brandLogo, 64)}
+                ${logoMark('images/lotus-butterfly.png', 64)}
                 <span class="logo-text">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>
             </a>
             <ul class="nav-links">
