@@ -1,0 +1,365 @@
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    color: #4f2f39;
+    background: #eadcd0;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    padding: 24mm 23mm 20mm;
+    page-break-after: always;
+    background:
+        radial-gradient(circle at 95% 5%, rgba(236, 190, 162, .34), transparent 28%),
+        #fffaf3;
+}
+.page:last-child { page-break-after: auto; }
+.page.dark {
+    color: #ffeed0;
+    background:
+        radial-gradient(circle at 75% 30%, rgba(218, 173, 128, .16), transparent 30%),
+        linear-gradient(140deg, #5b3a44, #3d2730);
+}
+.page.blush { background: #fcdbd8; }
+.page.sand { background: #ffeed0; }
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26mm;
+    font-size: 7pt;
+    font-weight: bold;
+    letter-spacing: 2.2pt;
+}
+.brand span:last-child { font-weight: normal; opacity: .55; }
+.eyebrow {
+    display: block;
+    margin-bottom: 6mm;
+    color: #a28d8d;
+    font-size: 7pt;
+    font-weight: bold;
+    letter-spacing: 2.4pt;
+    text-transform: uppercase;
+}
+.dark .eyebrow { color: #d8b28c; }
+h1, h2, h3, blockquote {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+}
+h1 { max-width: 150mm; font-size: 41pt; line-height: .96; letter-spacing: -1.5pt; }
+h1 em, h2 em { color: #9b626b; font-weight: normal; }
+.dark h1 em, .dark h2 em { color: #e2b88f; }
+h2 { margin-bottom: 7mm; font-size: 29pt; line-height: 1.02; }
+h3 { margin-bottom: 3mm; font-size: 17pt; }
+p { margin: 0 0 5mm; color: #7c6169; font-size: 10pt; line-height: 1.75; }
+.dark p { color: rgba(255, 238, 208, .72); }
+.lead { max-width: 132mm; font-family: Georgia, 'Times New Roman', serif; font-size: 14pt; line-height: 1.55; }
+.small { font-size: 8pt; line-height: 1.55; }
+
+.cover-copy { position: absolute; left: 23mm; right: 23mm; bottom: 28mm; }
+.cover-symbol {
+    width: 78mm;
+    height: 78mm;
+    position: absolute;
+    top: 60mm;
+    right: 12mm;
+    opacity: .18;
+}
+.cover-meta {
+    display: flex;
+    gap: 6mm;
+    margin-top: 10mm;
+    font-size: 7pt;
+    letter-spacing: 1.2pt;
+    text-transform: uppercase;
+    opacity: .58;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 13mm 1fr;
+    gap: 5mm;
+    margin: 7mm 0;
+    padding: 6mm 0;
+    border-top: .3mm solid rgba(79, 47, 57, .13);
+}
+.step-num {
+    width: 11mm;
+    height: 11mm;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fffaf3;
+    background: #5b3a44;
+    font-family: Georgia, serif;
+    font-size: 10pt;
+}
+.dark .step { border-color: rgba(255, 238, 208, .14); }
+.dark .step-num { color: #4f2f39; background: #ecd8ca; }
+
+.prompt {
+    min-height: 31mm;
+    margin: 5mm 0;
+    padding: 6mm 7mm;
+    border: .3mm solid rgba(79, 47, 57, .13);
+    border-radius: 4mm;
+    background: rgba(255,255,255,.32);
+}
+.prompt strong {
+    display: block;
+    margin-bottom: 2mm;
+    color: #5b3a44;
+    font: normal 15pt Georgia, serif;
+}
+.prompt span { color: #8b7077; font-size: 8.5pt; line-height: 1.6; }
+.prompt-lines {
+    height: 32mm;
+    margin-top: 6mm;
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent 8mm, rgba(79,47,57,.13) 8.2mm);
+}
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.conversation-card {
+    min-height: 101mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10mm;
+    overflow: hidden;
+    border: .35mm solid rgba(79,47,57,.14);
+    border-radius: 5mm;
+    background: rgba(255,250,243,.72);
+}
+.conversation-card::after {
+    content: '✦';
+    position: absolute;
+    right: -4mm;
+    bottom: -7mm;
+    color: rgba(91,58,68,.08);
+    font: 50pt Georgia, serif;
+}
+.conversation-card i { color: #a28d8d; font: normal 8pt Georgia, serif; }
+.conversation-card strong { color: #5b3a44; font: normal 20pt/1.15 Georgia, serif; }
+.conversation-card small { color: #8b7077; font-size: 7.5pt; line-height: 1.5; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.checklist { list-style: none; margin: 4mm 0 0; padding: 0; }
+.checklist li {
+    position: relative;
+    margin: 0;
+    padding: 4mm 0 4mm 9mm;
+    color: #6d525a;
+    border-bottom: .3mm solid rgba(79,47,57,.1);
+    font-size: 9pt;
+    line-height: 1.55;
+}
+.checklist li::before {
+    content: '';
+    width: 4mm;
+    height: 4mm;
+    position: absolute;
+    left: 0;
+    top: 4.5mm;
+    border: .35mm solid #a28d8d;
+    border-radius: 50%;
+}
+
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin: 6mm 0 10mm; }
+.meter span {
+    height: 13mm;
+    display: grid;
+    place-items: center;
+    border: .3mm solid rgba(79,47,57,.18);
+    border-radius: 3mm;
+    color: #7c6169;
+    font: 12pt Georgia, serif;
+}
+
+.footer-line {
+    position: absolute;
+    left: 23mm;
+    right: 23mm;
+    bottom: 12mm;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 4mm;
+    border-top: .3mm solid rgba(79,47,57,.13);
+    color: #a28d8d;
+    font-size: 6.5pt;
+}
+.dark .footer-line { border-color: rgba(255,238,208,.14); color: rgba(255,238,208,.45); }
+
+
+/* ============================================================
+   THEME 1: THE GENTLE RESET (Rich Rosewood & Deep Plum)
+   ============================================================ */
+body.theme-reset {
+    color: #4a2430;
+    background: #ebdcd7;
+}
+.theme-reset .page {
+    background:
+        radial-gradient(circle at 95% 5%, rgba(235, 185, 195, .35), transparent 28%),
+        #fdf8f8;
+}
+.theme-reset .page.dark {
+    color: #ffeedd;
+    background:
+        radial-gradient(circle at 75% 30%, rgba(220, 160, 175, .22), transparent 30%),
+        linear-gradient(140deg, #582b3a, #361722);
+}
+.theme-reset .page.blush { background: #fbe5e8; }
+.theme-reset .page.sand { background: #f6dbde; }
+.theme-reset .eyebrow { color: #9e7582; }
+.theme-reset .dark .eyebrow { color: #e5b4c1; }
+.theme-reset h1 em, .theme-reset h2 em { color: #a84b64; }
+.theme-reset .dark h1 em, .theme-reset .dark h2 em { color: #f0bcc9; }
+.theme-reset p { color: #77515e; }
+.theme-reset .dark p { color: rgba(255, 238, 221, .75); }
+.theme-reset .step { border-top-color: rgba(74, 36, 48, .15); }
+.theme-reset .step-num { color: #fff8f8; background: #582b3a; }
+.theme-reset .prompt { border-color: rgba(74, 36, 48, .15); background: rgba(255, 255, 255, .5); }
+.theme-reset .prompt strong { color: #582b3a; }
+.theme-reset .prompt span { color: #865b6a; }
+.theme-reset .prompt-lines { background: repeating-linear-gradient(to bottom, transparent 0, transparent 8mm, rgba(74, 36, 48, .13) 8.2mm); }
+.theme-reset .footer-line { border-top-color: rgba(74, 36, 48, .15); color: #9e7582; }
+.theme-reset .dark .footer-line { border-top-color: rgba(255, 238, 221, .15); color: rgba(255, 238, 221, .5); }
+
+
+/* ============================================================
+   THEME 2: CALM CONNECTION CARDS (Warm Terracotta & Coral Apricot)
+   ============================================================ */
+body.theme-connection {
+    color: #4e271c;
+    background: #f2e3d7;
+}
+.theme-connection .page {
+    background:
+        radial-gradient(circle at 95% 5%, rgba(240, 180, 150, .32), transparent 28%),
+        #fff9f5;
+}
+.theme-connection .page.dark {
+    color: #fff0e5;
+    background:
+        radial-gradient(circle at 75% 30%, rgba(235, 165, 130, .2), transparent 30%),
+        linear-gradient(140deg, #5c2d20, #3a1910);
+}
+.theme-connection .page.blush { background: #fdeade; }
+.theme-connection .page.sand { background: #fae0cf; }
+.theme-connection .eyebrow { color: #a86e5c; }
+.theme-connection .dark .eyebrow { color: #f5ba9e; }
+.theme-connection h1 em, .theme-connection h2 em { color: #c55836; }
+.theme-connection .dark h1 em, .theme-connection .dark h2 em { color: #f7c2a4; }
+.theme-connection p { color: #7c4e40; }
+.theme-connection .dark p { color: rgba(255, 240, 229, .75); }
+.theme-connection .step { border-top-color: rgba(78, 39, 28, .14); }
+.theme-connection .step-num { color: #fff9f5; background: #5c2d20; }
+.theme-connection .conversation-card {
+    border-color: rgba(92, 45, 32, .18);
+    background: rgba(255, 249, 245, .88);
+}
+.theme-connection .conversation-card::after { color: rgba(197, 88, 54, .12); }
+.theme-connection .conversation-card i { color: #b36f59; }
+.theme-connection .conversation-card strong { color: #54281b; }
+.theme-connection .conversation-card small { color: #825345; }
+.theme-connection .dark .conversation-card {
+    border-color: rgba(255, 240, 229, .18);
+    background: rgba(65, 31, 22, .75);
+}
+.theme-connection .dark .conversation-card strong { color: #fff0e5; }
+.theme-connection .dark .conversation-card i { color: #f5ba9e; }
+.theme-connection .dark .conversation-card small { color: rgba(255, 240, 229, .72); }
+.theme-connection .footer-line { border-top-color: rgba(78, 39, 28, .14); color: #a86e5c; }
+.theme-connection .dark .footer-line { border-top-color: rgba(255, 240, 229, .15); color: rgba(255, 240, 229, .5); }
+
+
+/* ============================================================
+   THEME 3: CAREER CLARITY COMPASS (Earthy Forest Sage & Olive Gold)
+   ============================================================ */
+body.theme-career {
+    color: #1f362b;
+    background: #dce7e0;
+}
+.theme-career .page {
+    background:
+        radial-gradient(circle at 95% 5%, rgba(175, 205, 185, .35), transparent 28%),
+        #f5f9f6;
+}
+.theme-career .page.dark {
+    color: #eef6f0;
+    background:
+        radial-gradient(circle at 75% 30%, rgba(160, 195, 175, .2), transparent 30%),
+        linear-gradient(140deg, #284437, #15261e);
+}
+.theme-career .page.sand { background: #e3ece5; }
+.theme-career .page.blush { background: #dce8df; }
+.theme-career .eyebrow { color: #5e7e6f; }
+.theme-career .dark .eyebrow { color: #b0d2bf; }
+.theme-career h1 em, .theme-career h2 em { color: #3b6b52; }
+.theme-career .dark h1 em, .theme-career .dark h2 em { color: #c5e4d2; }
+.theme-career p { color: #436152; }
+.theme-career .dark p { color: rgba(238, 246, 240, .75); }
+.theme-career .step { border-top-color: rgba(31, 54, 43, .14); }
+.theme-career .step-num { color: #f5f9f6; background: #284437; }
+.theme-career .prompt {
+    border-color: rgba(31, 54, 43, .16);
+    background: rgba(255, 255, 255, .55);
+}
+.theme-career .prompt strong { color: #223c30; }
+.theme-career .prompt span { color: #507060; }
+.theme-career .prompt-lines { background: repeating-linear-gradient(to bottom, transparent 0, transparent 8mm, rgba(31, 54, 43, .13) 8.2mm); }
+.theme-career .checklist li {
+    border-bottom-color: rgba(31, 54, 43, .12);
+    color: #355344;
+}
+.theme-career .checklist li::before { border-color: #5e7e6f; }
+.theme-career .footer-line { border-top-color: rgba(31, 54, 43, .14); color: #5e7e6f; }
+.theme-career .dark .footer-line { border-top-color: rgba(238, 246, 240, .15); color: rgba(238, 246, 240, .5); }
+
+
+/* ============================================================
+   THEME 4: YOUR ENERGY CHECK-IN (Radiant Honey Amber & Golden Ochre)
+   ============================================================ */
+body.theme-energy {
+    color: #4a3412;
+    background: #ede2c8;
+}
+.theme-energy .page {
+    background:
+        radial-gradient(circle at 95% 5%, rgba(245, 205, 120, .38), transparent 28%),
+        #fdfbf3;
+}
+.theme-energy .page.sand {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(245, 200, 110, .35), transparent 28%),
+        #fcf7e7;
+}
+.theme-energy .eyebrow { color: #996f2d; }
+.theme-energy h1 em, .theme-energy h2 em { color: #b87719; }
+.theme-energy h3 { color: #4a3412; }
+.theme-energy p { color: #6d4e20; }
+.theme-energy .meter span {
+    border-color: rgba(184, 119, 25, .32);
+    color: #593e16;
+    background: rgba(255, 255, 255, .6);
+    font-weight: 500;
+}
+.theme-energy .prompt {
+    border-color: rgba(74, 52, 18, .18);
+    background: rgba(255, 255, 255, .55);
+}
+.theme-energy .prompt strong { color: #4a3412; }
+.theme-energy .prompt span { color: #775624; }
+.theme-energy .prompt-lines { background: repeating-linear-gradient(to bottom, transparent 0, transparent 8mm, rgba(74, 52, 18, .13) 8.2mm); }
+.theme-energy .footer-line { border-top-color: rgba(74, 52, 18, .16); color: #996f2d; }

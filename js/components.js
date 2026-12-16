@@ -6,13 +6,13 @@
 
 (function () {
     // ---- Single source of truth for contact details ----
-    // NOTE: placeholders — replace with real details before launch.
     const SITE = {
-        phoneDisplay: '+91 98765 43210',
-        whatsapp: '919876543210',
-        email: 'hello@innerharmony.life',
+        phoneDisplay: '9152155022',
+        whatsapp: '919152155022',
+        email: 'drgargee.heals@gmail.com',
         location: 'Pune, Maharashtra, India',
-        instagram: '#',
+        instagram: 'https://www.instagram.com/drgargee.heals/',
+        instagramHandle: '@drgargee.heals',
         facebook: '#',
         youtube: '#',
     };
@@ -89,7 +89,7 @@
                         ${MARK}
                         <span class="logo-text" style="color:var(--cream)">Inner Harmony<small>Heal Within · Shine Beyond</small></span>
                     </a>
-                    <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation — guided by Dr. Gargee Gadgil.</p>
+                    <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation — guided by Dr. Gargee A. Gadgil.</p>
                     <p class="footer-om">|| Om Shree Swami Samarth ||</p>
                     <div class="footer-social">
                         <a href="${SITE.instagram}" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
@@ -118,13 +118,14 @@
                     <ul>
                         <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
                         <li><a href="tel:+${SITE.whatsapp}">${SITE.phoneDisplay}</a></li>
+                        <li><a href="${SITE.instagram}" target="_blank" rel="noopener">${SITE.instagramHandle}</a></li>
                         <li>${SITE.location}</li>
                         <li><a href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; ${year} Inner Harmony · Dr. Gargee Gadgil. All rights reserved.</p>
+                <p>&copy; ${year} Inner Harmony · Dr. Gargee A. Gadgil. All rights reserved.</p>
                 <p>Heal Within. Shine Beyond.™</p>
             </div>
         </div>
