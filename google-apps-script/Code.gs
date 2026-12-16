@@ -47,7 +47,7 @@ function doPost(e) {
 
     // 4. Send Email via Gmail
     GmailApp.sendEmail(email, guideSubject, '', {
-      name: 'Dr. Gargee Gadgil | Inner Harmony',
+      name: 'Dr. Gargee A. Gadgil | Inner Harmony',
       htmlBody: htmlBody,
       attachments: attachments
     });
@@ -89,13 +89,14 @@ function buildEmailHtml(name, archetypesList, pdfUrls) {
     '<hr style="border:none; border-top:1px solid #e8ded4; margin:32px 0 20px;" />' +
 
     '<p style="margin:0 0 4px; font-size:15px; color:#4a3f35;">Warm regards,</p>' +
-    '<p style="margin:0 0 2px; font-size:17px; font-weight:bold; color:#2b221a;">Dr. Gargee Gadgil</p>' +
+    '<p style="margin:0 0 2px; font-size:17px; font-weight:bold; color:#2b221a;">Dr. Gargee A. Gadgil</p>' +
     '<p style="margin:0 0 10px; font-size:13px; color:#7a6d5f; font-style:italic;">Founder, Inner Harmony</p>' +
     
     '<table cellpadding="0" cellspacing="0" border="0" style="font-size:13px; color:#5c4e43; line-height:1.8;">' +
       '<tr><td style="padding-right:8px;">🌐</td><td><a href="https://www.innerharmonywork.in" style="color:#7c3d4a; text-decoration:none; font-weight:600;">InnerHarmonyWork.in</a></td></tr>' +
-      '<tr><td style="padding-right:8px;">✉️</td><td><a href="mailto:Innerharmonywork@gmail.com" style="color:#7c3d4a; text-decoration:none;">Innerharmonywork@gmail.com</a></td></tr>' +
-      '<tr><td style="padding-right:8px;">💬</td><td><a href="https://wa.me/919152155022" style="color:#7c3d4a; text-decoration:none; font-weight:600;">+91 91521 55022</a> <span style="color:#8a7d72;">(WhatsApp / Call)</span></td></tr>' +
+      '<tr><td style="padding-right:8px;">✉️</td><td><a href="mailto:drgargee.heals@gmail.com" style="color:#7c3d4a; text-decoration:none;">drgargee.heals@gmail.com</a></td></tr>' +
+      '<tr><td style="padding-right:8px;">📷</td><td><a href="https://www.instagram.com/drgargee.heals/" style="color:#7c3d4a; text-decoration:none;">@drgargee.heals</a></td></tr>' +
+      '<tr><td style="padding-right:8px;">💬</td><td><a href="https://wa.me/919152155022" style="color:#7c3d4a; text-decoration:none; font-weight:600;">9152155022</a> <span style="color:#8a7d72;">(WhatsApp / Call)</span></td></tr>' +
     '</table>' +
 
     '</body></html>';

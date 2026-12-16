@@ -380,7 +380,7 @@
 
             setTimeout(() => {
                 if (isEmail) {
-                    const emailAddr = window.SITE ? window.SITE.email : 'Innerharmonywork@gmail.com';
+                    const emailAddr = window.SITE ? window.SITE.email : 'drgargee.heals@gmail.com';
                     const subject = `Website Enquiry from ${data.name}`;
                     const mailtoUrl = `mailto:${emailAddr}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
                     window.location.href = mailtoUrl;

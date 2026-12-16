@@ -8,20 +8,18 @@
     // ---- Single source of truth for contact details ----
     // NOTE: placeholders — replace with real details before launch.
     const SITE = {
-        phone1Display: '+91 91521 55022',
-        phone1: '919152155022',
-        phone2Display: '+91 99300 34340',
-        phone2: '919930034340',
+        phoneDisplay: '9152155022',
+        phone: '919152155022',
         whatsapp: '919152155022',
-        email: 'Innerharmonywork@gmail.com',
+        email: 'drgargee.heals@gmail.com',
         location: 'Thane, India',
-        instagram: 'https://www.instagram.com/InnerHarmony.Healing/',
-        instagramHandle: '@InnerHarmony.Healing',
+        instagram: 'https://www.instagram.com/drgargee.heals/',
+        instagramHandle: '@drgargee.heals',
         facebook: 'https://www.facebook.com/InnerHarmony.Heal',
         facebookHandle: '@InnerHarmony.Heal',
         youtube: '#',
         upiId: 'gargee.gadgil@okaxis',
-        payeeName: 'Dr. Gargee Gadgil',
+        payeeName: 'Dr. Gargee A. Gadgil',
         upiQr: 'images/dr-gargee-upi-qr.png',
     };
     window.SITE = SITE;
@@ -110,10 +108,10 @@
                         ${logoMark(footerLogo)}
                         <span class="logo-text" style="color:var(--cream)">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>
                     </a>
-                    <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation, guided&nbsp;by<br><span class="footer-doctor-name">Dr. Gargee Gadgil.</span></p>
+                    <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation, guided&nbsp;by<br><span class="footer-doctor-name">Dr. Gargee A. Gadgil.</span></p>
 
                     <div class="footer-social">
-                        <a href="${SITE.instagram}" aria-label="Instagram (@InnerHarmony.Healing)" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+                        <a href="${SITE.instagram}" aria-label="Instagram (${SITE.instagramHandle})" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
                         <a href="${SITE.facebook}" aria-label="Facebook (@InnerHarmony.Heal)" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
                         <a href="${SITE.youtube}" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.4-5.2a2.6 2.6 0 0 0-1.8-1.8C19 4.5 12 4.5 12 4.5s-7 0-8.8.5A2.6 2.6 0 0 0 1.4 6.8C1 8.5 1 12 1 12s0 3.5.4 5.2a2.6 2.6 0 0 0 1.8 1.8c1.8.5 8.8.5 8.8.5s7 0 8.8-.5a2.6 2.6 0 0 0 1.8-1.8C23 15.5 23 12 23 12ZM10 15.5v-7l6 3.5Z"/></svg></a>
                     </div>
@@ -141,8 +139,7 @@
                     <h4>Get in Touch</h4>
                     <ul>
                         <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-                        <li><a href="tel:+${SITE.phone1}">${SITE.phone1Display}</a></li>
-                        <li><a href="tel:+${SITE.phone2}">${SITE.phone2Display}</a></li>
+                        <li><a href="tel:+${SITE.phone}">${SITE.phoneDisplay}</a></li>
                         <li>${SITE.location}</li>
                         <li><a href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
                         <li><a href="pay.html" class="js-open-payment" data-open-payment style="color:var(--gold);font-weight:500;">✦ Make a Payment (UPI)</a></li>
@@ -152,7 +149,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; ${year} INNER HARMONY · Dr. Gargee Gadgil. All rights reserved.</p>
+                <p>&copy; ${year} INNER HARMONY · Dr. Gargee A. Gadgil. All rights reserved.</p>
                 <p>Heal Within. Shine Beyond.™</p>
             </div>
         </div>
@@ -177,7 +174,7 @@
                 <div class="ih-pay-card">
                     <div class="ih-pay-practitioner">
                         <div class="ih-pay-avatar">
-                            <img src="${brandLogo}" alt="Dr. Gargee Gadgil" width="40" height="40">
+                            <img src="${brandLogo}" alt="Dr. Gargee A. Gadgil" width="40" height="40">
                         </div>
                         <div>
                             <strong>${SITE.payeeName}</strong>
@@ -248,23 +245,10 @@
     // Fill any e-mail / tel placeholders
     document.querySelectorAll('[data-fill="email"]').forEach(el => { el.textContent = SITE.email; if (el.tagName === 'A') el.href = 'mailto:' + SITE.email; });
     document.querySelectorAll('[data-fill="phone"]').forEach(el => {
-        if (el.tagName === 'A') {
-            const strong = document.createElement('strong');
-            strong.textContent = SITE.phone1Display;
-            el.textContent = '';
-            el.appendChild(strong);
-            el.href = 'tel:+' + SITE.phone1;
-        } else {
-            const strong = document.createElement('strong');
-            strong.textContent = SITE.phone1Display;
-            el.textContent = '';
-            el.appendChild(strong);
-        }
-        const second = document.createElement(el.tagName === 'A' ? 'a' : 'span');
-        second.textContent = SITE.phone2Display;
-        second.style.display = 'block';
-        if (second.tagName === 'A') second.href = 'tel:+' + SITE.phone2;
-        el.insertAdjacentElement('afterend', second);
+        const strong = document.createElement('strong');
+        strong.textContent = SITE.phoneDisplay;
+        el.replaceChildren(strong);
+        if (el.tagName === 'A') el.href = 'tel:+' + SITE.phone;
     });
     document.querySelectorAll('[data-fill="location"]').forEach(el => { el.textContent = SITE.location; });
     document.querySelectorAll('[data-fill="instagram"]').forEach(el => {
