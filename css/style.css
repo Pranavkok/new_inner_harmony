@@ -1653,7 +1653,7 @@ body[data-blueprint="empowered"] .prose-visual--empowered {
 }
 .footer-logo {
     display: block;
-    width: min(190px, 100%);
+    width: min(120px, 100%);
 }
 .footer-logo img {
     display: block;
@@ -1845,6 +1845,7 @@ body[data-blueprint="empowered"] .prose-visual--empowered {
     .hero-buttons, .cta-buttons { flex-direction: column; align-items: stretch; }
     .hero-buttons .btn, .cta-buttons .btn { justify-content: center; }
     .stat-row { gap: 28px; }
+    .footer-logo { width: min(100px, 100%); }
     .footer-grid { grid-template-columns: 1fr; gap: 36px; }
     .contact-card, .callout { padding: 30px 24px; }
     .footer-bottom { flex-direction: column; text-align: center; }
