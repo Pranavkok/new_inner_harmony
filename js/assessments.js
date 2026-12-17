@@ -2,7 +2,7 @@
     // ── Lead Capture Config ───────────────────────────────────────
     // Google Apps Script Web App URL for lead capture and guide delivery
     const LEAD_CONFIG = {
-        scriptUrl: 'https://script.google.com/macros/s/AKfycbwa7m0baVrrUf4QtgD-Ffz9QH2GYM5TcPGgjAFyiUKtn1lX_hGTJRKcdSxmJqO8JxlG/exec',
+        scriptUrl: 'https://script.google.com/macros/s/AKfycbzcRaFhGc8vV1OzAPVpm1FK5mnJCGXL-3muG_SEVG_rra4v9vc1zgoxQlN64lJ7gHugnw/exec',
     };
 
     const FALLBACK_ASSESSMENTS = [
@@ -396,7 +396,7 @@
                         <div class="as-result-all-info">
                             <span class="as-result-all-badge">Multi-Archetype Result</span>
                             <h3>Get all your result guides in one click</h3>
-                            <p>Your reflection revealed multiple strong archetypes (${formatNamesList(names)}). Receive all your complete guides in a single email with just one quick form.</p>
+                            <p>Your reflection revealed multiple strong archetypes (${formatNamesList(names)}). Get all your guides with one quick form.</p>
                         </div>
                         <button type="button" class="as-get-all-result-btn" id="getAllResultGuidesBtn">
                             Get All Guides <span aria-hidden="true">→</span>
@@ -474,18 +474,13 @@
                 leadModalTitle.textContent = `Receive all ${keys.length} of your archetype guides`;
             } else {
                 const guide = ARCHETYPE_GUIDES[keys[0]];
-                leadModalTitle.textContent = guide ? `Receive your ${guide.name} guide` : 'Receive your complete archetype guide';
+                leadModalTitle.textContent = guide ? `Get the guide for ${guide.name}` : 'Receive your complete archetype guide';
             }
         }
 
         if (leadModalCopy) {
-            if (isAll) {
-                leadModalCopy.textContent = 'Enter your details once below and we will send the complete 6-guide collection straight to your inbox, yours to keep forever.';
-            } else if (isMulti) {
-                leadModalCopy.textContent = `Enter your details once below and we will send all ${keys.length} guides straight to your inbox in a single email, yours to keep forever.`;
-            } else {
-                leadModalCopy.textContent = 'Enter your details below and we will send the full guide straight to your inbox, yours to keep forever.';
-            }
+            leadModalCopy.textContent = 'Enter your details to download your ' +
+                (isMulti ? 'guides' : 'guide') + ' and request an email copy.';
         }
 
         if (leadModalBadges) {
@@ -504,11 +499,11 @@
         if (leadSubmit) {
             leadSubmit.disabled = false;
             if (isAll) {
-                leadSubmit.textContent = 'Send Me All 6 Guides';
+                leadSubmit.textContent = 'Get All 6 Guides';
             } else if (isMulti) {
-                leadSubmit.textContent = `Send Me All ${keys.length} Guides`;
+                leadSubmit.textContent = `Get All ${keys.length} Guides`;
             } else {
-                leadSubmit.textContent = 'Send Me My Guide';
+                leadSubmit.textContent = 'Get My Guide';
             }
         }
     }
@@ -525,6 +520,7 @@
         const totalArchetypes = Object.keys(ARCHETYPE_GUIDES).length;
 
         // Reset to form state
+        leadModal?.setAttribute('aria-labelledby', 'leadModalTitle');
         if (leadSuccess) leadSuccess.classList.remove('visible');
         if (leadModalForm) leadModalForm.hidden = false;
         if (leadError) { leadError.textContent = ''; leadError.classList.remove('visible'); }
@@ -578,11 +574,6 @@
         if (!name) { showLeadError('Please enter your full name.'); return; }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showLeadError('Please enter a valid email address.'); return; }
 
-        if (!LEAD_CONFIG.scriptUrl || LEAD_CONFIG.scriptUrl === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-            showLeadError('The email service is not configured yet. Please contact us directly.');
-            return;
-        }
-
         const shouldIncludeAll = leadIncludeAll && leadIncludeAll.checked;
         const activeKeys = shouldIncludeAll ? Object.keys(ARCHETYPE_GUIDES) : currentRequestedKeys;
         const selectedGuides = activeKeys.map(k => ARCHETYPE_GUIDES[k]).filter(Boolean);
@@ -600,10 +591,30 @@
             return g.pdf.startsWith('http') ? g.pdf : `${window.location.origin}/${g.pdf.replace(/^\//, '')}`;
         });
 
+        // Keep the PDFs available even if the email service is slow or unavailable.
+        const downloads = document.getElementById('leadDownloads');
+        downloads.replaceChildren(...selectedGuides.map(guide => {
+            const link = document.createElement('a');
+            link.href = guide.pdf;
+            link.download = '';
+            link.textContent = `Download ${guide.name} (PDF)`;
+            return link;
+        }));
+        leadModalForm.hidden = true;
+        leadSuccessTitle.textContent = selectedGuides.length > 1 ? 'Your guides are ready' : 'Your guide is ready';
+        leadModal.setAttribute('aria-labelledby', 'leadSuccessTitle');
+        leadSuccess.classList.add('visible');
+        downloads.firstElementChild.focus();
+
+        // A previous request may finish after the visitor opens another guide.
+        const status = document.createElement('span');
+        status.textContent = 'Requesting an email copy…';
+        leadSuccessCopy.replaceChildren(status);
         try {
-            await fetch(LEAD_CONFIG.scriptUrl, {
-                method:  'POST',
-                mode:    'no-cors',
+            if (!LEAD_CONFIG.scriptUrl) throw new Error('Missing email service');
+            const response = await fetch(LEAD_CONFIG.scriptUrl, {
+                method: 'POST',
+                signal: AbortSignal.timeout(30000),
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     name,
@@ -616,29 +627,13 @@
                 }),
             });
 
-            // Show success
-            if (leadModalForm) leadModalForm.hidden = true;
-            if (leadSuccess) {
-                if (leadSuccessTitle) {
-                    leadSuccessTitle.textContent = selectedGuides.length > 1 ? 'All Guides on Their Way!' : 'Guide on Its Way!';
-                }
-                if (leadSuccessCopy) {
-                    leadSuccessCopy.innerHTML = selectedGuides.length > 1
-                        ? `Check your inbox. We have sent all <strong>${selectedGuides.length} archetype guides</strong> to <strong>${email}</strong>.`
-                        : `Check your inbox. Your <strong>${selectedGuides[0].name}</strong> guide has been sent to <strong>${email}</strong>.`;
-                }
-
-                leadSuccess.classList.add('visible');
+            const result = response.ok && await response.json();
+            if (result?.success !== true && result?.status !== 'success') {
+                throw new Error('Email request failed');
             }
-            const closeBtn = document.getElementById('leadSuccessClose');
-            if (closeBtn) window.setTimeout(() => closeBtn.focus(), 60);
-
-        } catch (err) {
-            showLeadError('Something went wrong. Please try again or contact us directly.');
-            if (leadSubmit) {
-                leadSubmit.disabled = false;
-                leadSubmit.textContent = selectedGuides.length > 1 ? `Send Me All ${selectedGuides.length} Guides` : 'Send Me My Guide';
-            }
+            status.textContent = `The email service accepted your request for ${email}. Check your inbox and spam folder.`;
+        } catch {
+            status.textContent = 'We couldn’t confirm the email. Use the download links above to save your PDFs.';
         }
     }
 

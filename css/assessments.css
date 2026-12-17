@@ -1014,15 +1014,15 @@ body[data-page="assessments"] {
     gap: 14px;
 }
 .as-lead-success.visible { display: flex; }
-.as-lead-success-icon {
-    width: 52px;
-    height: 52px;
+#leadDownloads {
     display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(144, 39, 105, 0.1);
+    gap: 10px;
+}
+#leadDownloads a {
     color: var(--as-accent, #902769);
-    font-size: 1.4rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 .as-lead-success h3 {
     margin: 0;

@@ -348,26 +348,31 @@ body[data-page="resources"] .navbar:not(.scrolled) .hamburger span {
     font-style: italic;
 }
 
+.featured-book {
+    width: min(252px, 80%);
+    aspect-ratio: 252 / 356;
+}
+
 .book-cover--reset {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
     color: #f7e5c9;
     background: linear-gradient(145deg, #7b484f, #4a2d37 72%);
 }
 
-.book-cover--reset .book-bloom {
-    width: 138px;
-    height: 138px;
-    display: block;
-    margin: 27px auto 14px;
-    color: #d7ad83;
-    opacity: .75;
-    stroke-width: .7;
+.book-cover--reset .book-logo {
+    width: 70%;
+    height: 100%;
+    min-height: 0;
+    justify-self: center;
+    object-fit: contain;
+    padding-block: 10px;
 }
 
 .book-cover--reset .book-author {
-    position: absolute;
+    position: relative;
     z-index: 2;
-    bottom: 23px;
-    left: 24px;
+    margin-top: 1.75em;
     font-size: 0.43rem;
     font-weight: 600;
     letter-spacing: .2em;
@@ -796,17 +801,12 @@ body[data-page="resources"] .navbar:not(.scrolled) .hamburger span {
     color: #fdf2f4;
     background: linear-gradient(145deg, #743e4f, #3e1f2b);
 }
-.resource-cover-bloom {
-    width: 130px;
-    height: 130px;
-    position: absolute;
-    left: 50%;
-    top: 48%;
-    color: #f0bcc9;
-    opacity: .68;
-    stroke-width: .8;
-    transform: translate(-50%, -50%);
+.resource-cover-logo {
+    width: min(80%, 130px);
+    align-self: center;
+    margin: auto 0;
 }
+.resource-cover.resource-cover--reset { padding-top: 62px; }
 
 /* Document 2: Calm Connection Cards — Warm Terracotta & Coral Apricot */
 .resource-cover--parent {
@@ -1103,8 +1103,8 @@ body[data-page="resources"] .navbar:not(.scrolled) .hamburger span {
     .book-cover strong { font-size: 1.35rem; }
     .book-cover small { margin-top: 6px; font-size: .56rem; }
     .book-brand { font-size: .32rem; }
-    .book-cover--reset .book-bloom { width: 90px; height: 90px; margin: 18px auto 9px; }
-    .book-cover--reset .book-author { left: 16px; bottom: 14px; font-size: .3rem; }
+    .featured-book { width: min(210px, 80%); }
+    .book-cover--reset .book-author { font-size: .3rem; }
     .book-cover--parent .book-flourish { margin: 39px 0 13px; font-size: 1.7rem; }
     .book-cover--parent strong { font-size: 1.48rem; }
     .book-cover--parent .book-edition { right: 14px; bottom: 14px; padding: 4px 7px; font-size: .35rem; }
