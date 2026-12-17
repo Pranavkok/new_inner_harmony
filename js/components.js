@@ -41,9 +41,9 @@
     ];
 
     const page = document.body.dataset.page || '';
-    const brandLogo = 'images/LOGO_FOR_FAVICON-removebg-preview.png';
+    const brandLogo = 'images/lotus-butterfly.png';
     const logoContent = `
-        <img src="images/lotus-butterfly.png" alt="" class="nav-mark-img" width="64" height="64">
+        <img src="${brandLogo}" alt="" class="nav-mark-img" width="64" height="64">
         <span class="logo-text">INNER GUIDANCE<small>Heal Within · Shine Beyond</small></span>`;
 
     // ---------- NAVBAR ----------
@@ -178,7 +178,7 @@
                 <div class="ih-pay-card">
                     <div class="ih-pay-practitioner">
                         <div class="ih-pay-avatar">
-                            <img src="${brandLogo}" alt="Dr. Gargee A. Gadgil" width="40" height="40">
+                            <img src="${brandLogo}" alt="Inner Guidance" width="40" height="40">
                         </div>
                         <div>
                             <strong>${SITE.payeeName}</strong>

@@ -19,7 +19,7 @@
         achiever: {
             name: 'The Achiever',
             cover: 'documents/archetype-covers/the-achiever.jpg',
-            pdf: 'documents/archetype-guides/the-achiever.pdf',
+            pdf: 'documents/archetype-guides/the-achiever.pdf?v=2',
             pages: 18,
             medicine: 'Worth',
             description: 'For the part of you that knows how to succeed, and is learning that worth does not have to be earned.',
@@ -27,7 +27,7 @@
         explorer: {
             name: 'The Explorer',
             cover: 'documents/archetype-covers/the-explorer.jpg',
-            pdf: 'documents/archetype-guides/the-explorer.pdf',
+            pdf: 'documents/archetype-guides/the-explorer.pdf?v=2',
             pages: 18,
             medicine: 'Freedom',
             description: 'For the part of you called toward freedom, discovery, and a life that feels genuinely your own.',
@@ -35,7 +35,7 @@
         harmonizer: {
             name: 'The Harmonizer',
             cover: 'documents/archetype-covers/the-harmonizer.jpg',
-            pdf: 'documents/archetype-guides/the-harmonizer.pdf',
+            pdf: 'documents/archetype-guides/the-harmonizer.pdf?v=2',
             pages: 17,
             medicine: 'Harmony',
             description: 'For the part of you that creates peace for others, and is learning to include yourself in that harmony.',
@@ -43,7 +43,7 @@
         nurturer: {
             name: 'The Nurturer',
             cover: 'documents/archetype-covers/the-nurturer.jpg',
-            pdf: 'documents/archetype-guides/the-nurturer.pdf',
+            pdf: 'documents/archetype-guides/the-nurturer.pdf?v=2',
             pages: 18,
             medicine: 'Love',
             description: 'For the part of you that leads with love and is ready to receive the same care you so freely give.',
@@ -51,7 +51,7 @@
         sage: {
             name: 'The Sage',
             cover: 'documents/archetype-covers/the-sage.jpg',
-            pdf: 'documents/archetype-guides/the-sage.pdf',
+            pdf: 'documents/archetype-guides/the-sage.pdf?v=2',
             pages: 18,
             medicine: 'Wisdom',
             description: 'For the part of you that seeks truth, shares wisdom, and is learning to trust what you already know.',
@@ -59,7 +59,7 @@
         visionary: {
             name: 'The Visionary',
             cover: 'documents/archetype-covers/the-visionary.jpg',
-            pdf: 'documents/archetype-guides/the-visionary.pdf',
+            pdf: 'documents/archetype-guides/the-visionary.pdf?v=2',
             pages: 18,
             medicine: 'Inspiration',
             description: 'For the part of you that sees beyond what exists and is ready to ground inspiration into a healing path.',

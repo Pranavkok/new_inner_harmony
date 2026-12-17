@@ -132,7 +132,7 @@ body[data-blueprint="heal"] {
 /* ----- BACK (face-down) — classic tarot back ----- */
 .hw-face--back {
     background-color: var(--hw-card-back-magenta);
-    background-image: url('../images/Back%20of%20the%20tarot%20card%20-%20Magenta%20%20%23902769.png');
+    background-image: url('../images/tarot-back.png?v=2');
     background-position: center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -273,7 +273,7 @@ body[data-blueprint="heal"] .navbar:not(.scrolled) .hamburger span { background:
 .hw-card--hero .hw-face { border-radius: 16px; box-shadow: 0 24px 52px rgba(91, 58, 68, 0.2); }
 .hw-card--hero .hw-face--back {
     background-color: var(--hw-card-back-magenta);
-    background-image: url('../images/Back%20of%20the%20tarot%20card%20-%20Magenta%20%20%23902769.png');
+    background-image: url('../images/tarot-back.png?v=2');
     background-position: center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -650,7 +650,7 @@ body.hw-js .hw-reveal-line { opacity: 0; }
 .hw-card--mini .hw-face--front { padding: 1.8rem 1.4rem; }
 .hw-card--mini .hw-face--back {
     background-color: var(--hw-card-back-magenta);
-    background-image: url('../images/mini-tarot-back.jpg');
+    background-image: url('../images/mini-tarot-back.jpg?v=2');
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
