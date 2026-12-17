@@ -1,5 +1,5 @@
 /* ============================================================
-   INNER HARMONY — Library interactions
+   INNER GUIDANCE — Library interactions
    ============================================================ */
 
 (function () {

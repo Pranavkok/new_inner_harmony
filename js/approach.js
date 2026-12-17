@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Approach · "The Path"
+// INNER GUIDANCE — Approach · "The Path"
 // Loaded ONLY on approach.html. Progressive enhancement:
 //  - `.ap-js` (motion) only with GSAP + no reduced-motion
 //  - `.ap-widgets` (interactive journey stepper) works without GSAP

@@ -49,7 +49,7 @@ body.ab-js .ab-reveal-line { opacity: 0; }
     50% { transform: translate(-50%, -50%) scale(1.09); opacity: 1; }
 }
 
-/* slow concentric rings — the "inner harmony" mark, barely there */
+/* slow concentric rings — the "inner guidance" mark, barely there */
 .ab-hero-rings {
     position: absolute; z-index: 0;
     top: 46%; left: 50%;

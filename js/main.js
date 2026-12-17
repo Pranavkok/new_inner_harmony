@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — motion & interactions (multi-page safe)
+// INNER GUIDANCE — motion & interactions (multi-page safe)
 // Every block guards for missing elements so one JS file
 // serves every page without console errors.
 // ============================================================

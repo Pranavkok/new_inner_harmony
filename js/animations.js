@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — page-specific motion (loaded after main.js)
+// INNER GUIDANCE — page-specific motion (loaded after main.js)
 // Each blueprint registers only when body[data-blueprint] matches.
 // ============================================================
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   INNER HARMONY — shared chrome (navbar + footer)
+   INNER GUIDANCE — shared chrome (navbar + footer)
    Injected on every page so nav/footer stay identical.
    Set the current page with  <body data-page="about">.
    ============================================================ */
@@ -16,7 +16,7 @@
         instagram: 'https://www.instagram.com/drgargee.heals/',
         instagramHandle: '@drgargee.heals',
         facebook: 'https://www.facebook.com/InnerHarmony.Heal',
-        facebookHandle: '@InnerHarmony.Heal',
+        facebookLabel: 'Inner Guidance',
         youtube: '#',
         upiId: 'gargee.gadgil@okaxis',
         payeeName: 'Dr. Gargee A. Gadgil',
@@ -25,7 +25,7 @@
     window.SITE = SITE;
 
     const waLink = (text) =>
-        `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text || "Hello Dr. Gargee, I'd like to know more about INNER HARMONY.")}`;
+        `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text || "Hello Dr. Gargee, I'd like to know more about INNER GUIDANCE.")}`;
 
     const upiPayLink = () =>
         `upi://pay?pa=${encodeURIComponent(SITE.upiId)}&pn=${encodeURIComponent(SITE.payeeName)}&cu=INR`;
@@ -44,7 +44,7 @@
     const brandLogo = 'images/LOGO_FOR_FAVICON-removebg-preview.png';
     const logoContent = `
         <img src="images/lotus-butterfly.png" alt="" class="nav-mark-img" width="64" height="64">
-        <span class="logo-text">INNER HARMONY<small>Heal Within · Shine Beyond</small></span>`;
+        <span class="logo-text">INNER GUIDANCE<small>Heal Within · Shine Beyond</small></span>`;
 
     // ---------- NAVBAR ----------
     const navHTML = `
@@ -58,7 +58,7 @@
 519 7148
 591 718 9181419</span>
         <div class="nav-container">
-            <a href="index.html" class="nav-logo" aria-label="INNER HARMONY home">
+            <a href="index.html" class="nav-logo" aria-label="INNER GUIDANCE home">
                 ${logoContent}
             </a>
             <ul class="nav-links">
@@ -109,14 +109,14 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="nav-logo footer-logo" aria-label="INNER HARMONY home">
+                    <a href="index.html" class="nav-logo footer-logo" aria-label="INNER GUIDANCE home">
                         ${logoContent}
                     </a>
                     <p>A compassionate, non-judgemental space to understand yourself, heal from within, and create lasting transformation, guided&nbsp;by<br><span class="footer-doctor-name">Dr. Gargee A. Gadgil.</span></p>
 
                     <div class="footer-social">
                         <a href="${SITE.instagram}" aria-label="Instagram (${SITE.instagramHandle})" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
-                        <a href="${SITE.facebook}" aria-label="Facebook (@InnerHarmony.Heal)" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="${SITE.facebook}" aria-label="Facebook (Inner Guidance)" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
                         <a href="${SITE.youtube}" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.4-5.2a2.6 2.6 0 0 0-1.8-1.8C19 4.5 12 4.5 12 4.5s-7 0-8.8.5A2.6 2.6 0 0 0 1.4 6.8C1 8.5 1 12 1 12s0 3.5.4 5.2a2.6 2.6 0 0 0 1.8 1.8c1.8.5 8.8.5 8.8.5s7 0 8.8-.5a2.6 2.6 0 0 0 1.8-1.8C23 15.5 23 12 23 12ZM10 15.5v-7l6 3.5Z"/></svg></a>
                     </div>
                 </div>
@@ -148,12 +148,12 @@
                         <li><a href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
                         <li><a href="pay.html" class="js-open-payment" data-open-payment style="color:var(--gold);font-weight:500;">✦ Make a Payment (UPI)</a></li>
                         <li><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram: ${SITE.instagramHandle}</a></li>
-                        <li><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook: ${SITE.facebookHandle}</a></li>
+                        <li><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook: ${SITE.facebookLabel}</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; ${year} INNER HARMONY · Dr. Gargee A. Gadgil. All rights reserved.</p>
+                <p>&copy; ${year} INNER GUIDANCE · Dr. Gargee A. Gadgil. All rights reserved.</p>
                 <p>Heal Within. Shine Beyond.™</p>
             </div>
         </div>
@@ -182,7 +182,7 @@
                         </div>
                         <div>
                             <strong>${SITE.payeeName}</strong>
-                            <small>INNER HARMONY · Thane</small>
+                            <small>INNER GUIDANCE · Thane</small>
                         </div>
                         <span class="ih-pay-verified-tag">✓ Verified UPI</span>
                     </div>
@@ -260,7 +260,7 @@
         if (el.tagName === 'A') { el.href = SITE.instagram; el.target = '_blank'; el.rel = 'noopener'; }
     });
     document.querySelectorAll('[data-fill="facebook"]').forEach(el => {
-        el.textContent = SITE.facebookHandle;
+        el.textContent = SITE.facebookLabel;
         if (el.tagName === 'A') { el.href = SITE.facebook; el.target = '_blank'; el.rel = 'noopener'; }
     });
 

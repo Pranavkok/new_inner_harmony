@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — About · "The person behind the practice"
+// INNER GUIDANCE — About · "The person behind the practice"
 // Loaded ONLY on about.html. Progressive enhancement: without GSAP or with
 // reduced-motion the page is fully readable & static (stat counters are
 // handled by main.js). No interactive controls to guard.

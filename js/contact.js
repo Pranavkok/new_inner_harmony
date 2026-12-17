@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Contact · "The Letter"
+// INNER GUIDANCE — Contact · "The Letter"
 // Loaded ONLY on contact.html. Progressive enhancement:
 //  - `.ct-widgets` (warmth meter) works with plain JS, no GSAP needed
 //  - `.ct-js` (motion) only with GSAP + no reduced-motion

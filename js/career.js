@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Career Compass · "Finding True North"
+// INNER GUIDANCE — Career Compass · "Finding True North"
 // Bespoke scroll-story motion. Loaded ONLY on career-compass.html.
 // Progressive enhancement: without GSAP or with reduced-motion the page
 // stays fully readable (fog cleared, needle at north, no pins).

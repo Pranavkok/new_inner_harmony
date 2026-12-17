@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Parenting Assessment · "Into Focus"
+// INNER GUIDANCE — Parenting Assessment · "Into Focus"
 // Bespoke scroll-story motion. Loaded ONLY on parenting-assessment.html.
 // Progressive enhancement: without GSAP or with reduced-motion the page
 // stays fully readable (portrait in focus, petals open, no pins).

@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Empowered Parent · "The Cycle Ends With You"
+// INNER GUIDANCE — Empowered Parent · "The Cycle Ends With You"
 // Bespoke scroll-story motion. Loaded ONLY on empowered-parent.html.
 // Progressive enhancement: without GSAP or with reduced-motion the page
 // stays fully readable (thread whole, child bright, reframes healed). The

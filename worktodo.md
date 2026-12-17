@@ -27,14 +27,14 @@ Source: `Website feedback - 08-13-2026.docx`
 - [x] Remove the complete timeline section showing:
   - 1998 — Clinical practice begins.
   - 2010 — Holistic integration.
-  - Today — Inner Harmony.
+  - Today — Inner Guidance.
 - [x] Update the experience/statistics to:
   - **23 years**
   - **2000+**
 - [x] Explicitly include **Reiki Grandmaster** in Dr. Gargee's credentials.
 - [x] Replace the current About description with the following supplied copy:
 
-> Hello, I'm Dr. Gargee Gadgil, founder of INNER HARMONY – Heal Within. Shine Beyond.
+> Hello, I'm Dr. Gargee Gadgil, founder of INNER GUIDANCE – Heal Within. Shine Beyond.
 >
 > A physician, a holistic healer, a wife, and a mother of two children.
 >

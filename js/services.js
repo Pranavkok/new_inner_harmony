@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — The Blueprints hub · "gateway gallery"
+// INNER GUIDANCE — The Blueprints hub · "gateway gallery"
 // Loaded ONLY on services.html. Interactive chooser works with plain JS;
 // scroll reveals are progressive (GSAP optional).
 // ============================================================

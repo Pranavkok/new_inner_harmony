@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Heal Within · "The Reading"
+// INNER GUIDANCE — Heal Within · "The Reading"
 // The three-card spread begins artwork-first and turns to its prompts. Other
 // cards retain their existing back-to-artwork story.
 // ============================================================

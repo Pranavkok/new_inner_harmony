@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Reiki · "The Gentle Current"
+// INNER GUIDANCE — Reiki · "The Gentle Current"
 // Bespoke scroll-story motion. Loaded ONLY on reiki.html.
 // Progressive enhancement: without GSAP or with reduced-motion the page
 // stays fully readable (streams drawn, vessels shown, no pins). The

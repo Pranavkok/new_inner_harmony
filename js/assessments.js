@@ -252,7 +252,7 @@
         if (unavailable) unavailable.hidden = false;
         if (title) title.textContent = 'Assessment unavailable';
         if (description) description.textContent = 'Return to the collection and choose another reflection whenever you are ready.';
-        document.title = 'Assessment Unavailable | INNER HARMONY';
+        document.title = 'Assessment Unavailable | INNER GUIDANCE';
     }
 
     // Archetype-specific teaser sentences (deliberately incomplete)
@@ -686,7 +686,7 @@
         activeFormId = item.tallyId;
         title.textContent = item.title;
         description.textContent = item.description || 'Take your time and answer in the way that feels most true for you.';
-        document.title = `${item.title} | INNER HARMONY`;
+        document.title = `${item.title} | INNER GUIDANCE`;
         fallbackLink.href = item.tallyLink;
         fallbackLink.setAttribute('aria-label', `Open ${item.title} in a new tab`);
         frame.title = item.title;

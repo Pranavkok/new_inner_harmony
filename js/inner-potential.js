@@ -1,5 +1,5 @@
 // ============================================================
-// INNER HARMONY — Inner Potential (DMIT) · "The Blueprint Within"
+// INNER GUIDANCE — Inner Potential (DMIT) · "The Blueprint Within"
 // Bespoke scroll-story motion. Loaded ONLY on inner-potential.html.
 // Progressive enhancement: without GSAP or with reduced-motion the page
 // stays fully readable (print drawn, nodes lit, no pins). The interactive
