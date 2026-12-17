@@ -1,103 +1,104 @@
-/**
- * Inner Guidance - Lead Capture & Guide Delivery Web App
- * 
- * Handles POST requests from the website lead capture form,
- * records submission in Google Sheet, and emails the PDF guide(s)
- * with updated contact details (phone + email signature).
- */
+// Run once from the assessment leads spreadsheet's Apps Script editor.
+function setupGuideDelivery() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = spreadsheet.getSheetByName('Sheet1');
+  if (!sheet || sheet.getRange('A1:F1').getDisplayValues()[0].join('|') !==
+      'Timestamp|Name|Email|Phone|Archetype|PDF URL') {
+    throw new Error('Open Apps Script from the assessment leads spreadsheet and check the Sheet1 headers.');
+  }
+  PropertiesService.getScriptProperties().setProperty('LEADS_ID', spreadsheet.getId());
+  console.log('Guide delivery configured for ' + spreadsheet.getName());
+}
+
+const SITE = 'https://www.drgargee.com';
+const GUIDES = ['The Achiever', 'The Explorer', 'The Harmonizer', 'The Nurturer', 'The Sage', 'The Visionary'];
 
 function doPost(e) {
   try {
-    var data = JSON.parse(e.postData.contents);
-    var name = (data.name || '').trim();
-    var email = (data.email || '').trim();
-    var phone = (data.phone || '').trim();
-    var timestamp = new Date();
+    const data = JSON.parse(e.postData.contents);
+    const name = String(data.name || '').trim();
+    const email = String(data.email || '').trim();
+    const phone = String(data.phone || '').trim();
+    const names = data.archetypes || [data.archetype];
+    if (!name || name.length > 150 || phone.length > 50 || email.length > 254 ||
+        !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) ||
+        !Array.isArray(names) || !names.length || names.length > GUIDES.length ||
+        names.some((n, i) => !GUIDES.includes(n) || names.indexOf(n) !== i)) {
+      return result_('error');
+    }
 
-    var archetypesList = data.archetypes || (data.archetype ? [data.archetype] : ['Assessment Guide']);
-    var pdfUrls = data.pdfUrls || (data.pdfUrl ? [data.pdfUrl] : []);
+    // Only fetch files from the published library, regardless of submitted URLs.
+    const guides = names.map(title => ({
+      title,
+      url: SITE + '/documents/archetype-guides/' + title.toLowerCase().replace(' ', '-') + '.pdf?v=2'
+    }));
+    const id = PropertiesService.getScriptProperties().getProperty('LEADS_ID');
+    if (!id) throw new Error('Run setupGuideDelivery in the editor first.');
+    const sheet = SpreadsheetApp.openById(id).getSheetByName('Sheet1');
+    const fields = [name, email, phone].map(s => /^[=+@-]/.test(s) ? "'" + s : s);
+    sheet.appendRow([new Date(), ...fields, names.join(', '), guides.map(g => g.url).join(', ')]);
 
-    // 1. Record lead in Google Sheet
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var archetypesString = archetypesList.join(', ');
-    sheet.appendRow([timestamp, name, email, phone, archetypesString, data.pdfUrl || '']);
-
-    // 2. Fetch PDF guide attachments if URLs provided
-    var attachments = [];
-    for (var i = 0; i < pdfUrls.length; i++) {
+    const attachments = [];
+    let bytes = 0;
+    for (const guide of guides) {
       try {
-        var response = UrlFetchApp.fetch(pdfUrls[i], { muteHttpExceptions: true });
-        if (response.getResponseCode() === 200) {
-          var blob = response.getBlob();
-          var guideName = archetypesList[i] || ('Guide-' + (i + 1));
-          blob.setName(guideName + ' - Inner Guidance.pdf');
-          attachments.push(blob);
-        }
-      } catch (fetchErr) {
-        Logger.log('Could not fetch PDF: ' + pdfUrls[i] + ' - ' + fetchErr);
+        const response = UrlFetchApp.fetch(guide.url, {muteHttpExceptions: true});
+        if (response.getResponseCode() !== 200) continue;
+        const blob = response.getBlob();
+        if (blob.getContentType().split(';')[0] !== 'application/pdf') continue;
+        const size = blob.getBytes().length;
+        if (!size || bytes + size > 24000000) continue;
+        attachments.push(blob.setName(guide.title + ' - Inner Guidance.pdf'));
+        bytes += size;
+      } catch (err) {
+        console.warn('Using download link for ' + guide.title);
       }
     }
 
-    // 3. Compose Email
-    var guideSubject = archetypesList.length > 1
-      ? 'Your Inner Guidance Healing Guides'
-      : 'Your ' + archetypesList[0] + ' Healing Guide';
-
-    var htmlBody = buildEmailHtml(name, archetypesList, pdfUrls);
-
-    // 4. Send Email via Gmail
-    GmailApp.sendEmail(email, guideSubject, '', {
-      name: 'Dr. Gargee A. Gadgil | Inner Guidance',
-      htmlBody: htmlBody,
-      attachments: attachments
-    });
-
-    return ContentService.createTextOutput(JSON.stringify({ status: 'success' }))
-      .setMimeType(ContentService.MimeType.JSON);
-
+    const subject = (guides.length === 1 ? names[0] + ' Healing Guide' : 'Your Healing Guides') + ' | Inner Guidance';
+    const copy = attachments.length === guides.length
+      ? (guides.length === 1 ? 'Your guide is attached.' : 'Your guides are attached.')
+      : 'Some attachments were unavailable. You can download every guide below.';
+    const plain = ['Hello ' + name + ',', 'Thank you for completing the Inner Guidance assessment.', copy,
+      ...guides.map(g => g.title + ' — ' + g.url), 'Dr. Gargee A. Gadgil', SITE].join('\n\n');
+    const options = {name: 'Dr. Gargee A. Gadgil | Inner Guidance', attachments};
+    let logo = SITE + '/images/apple-touch-icon.png';
+    try {
+      const image = UrlFetchApp.fetch(logo).getBlob();
+      if (image.getContentType() === 'image/png') {
+        options.inlineImages = {lotus: image};
+        logo = 'cid:lotus';
+      }
+    } catch (err) {
+      console.warn('Using hosted logo');
+    }
+    options.htmlBody = buildEmailHtml_(name, guides, copy, logo);
+    GmailApp.sendEmail(email, subject, plain, options);
+    return result_('success');
   } catch (error) {
-    Logger.log('Error in doPost: ' + error.toString());
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: error.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    console.error(error.message);
+    return result_('error');
   }
 }
 
-function buildEmailHtml(name, archetypesList, pdfUrls) {
-  var guidesHtml = '';
-  for (var i = 0; i < archetypesList.length; i++) {
-    guidesHtml += '<li style="margin-bottom:6px;"><strong>' + archetypesList[i] + '</strong> Healing Guide</li>';
-  }
+function result_(status) {
+  return ContentService.createTextOutput(JSON.stringify({status, success: status === 'success'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
-  var downloadButtonsHtml = '';
-  for (var j = 0; j < pdfUrls.length; j++) {
-    downloadButtonsHtml += '<a href="' + pdfUrls[j] + '" style="display:inline-block;padding:10px 18px;margin:4px 6px 4px 0;background-color:#7c3d4a;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Download ' + (archetypesList[j] || 'Guide') + ' (PDF)</a> ';
-  }
-
-  return '<!DOCTYPE html>' +
-    '<html><body style="font-family:Georgia, serif; color:#2c2523; line-height:1.6; max-width:600px; margin:0 auto; padding:24px 16px;">' +
-    '<h2 style="color:#5c2434; font-family:Georgia, serif; font-size:22px; margin-top:0;">Hello ' + (name || 'Friend') + ',</h2>' +
-    '<p style="font-size:15px; color:#4a3f35;">Thank you for completing the Inner Guidance assessment.</p>' +
-    '<p style="font-size:15px; color:#4a3f35;">Your result revealed your primary archetype as <strong>' + archetypesList.join(', ') + '</strong>. We have attached your complete guide directly to this email.</p>' +
-    
-    '<div style="background-color:#f8f2eb; border-left:4px solid #7c3d4a; border-radius:4px; padding:16px 20px; margin:24px 0;">' +
-      '<p style="margin:0 0 10px; font-weight:600; color:#5c2434;">✦ Your Healing Guides:</p>' +
-      '<ul style="margin:0; padding-left:20px; color:#3a312d;">' + guidesHtml + '</ul>' +
-    '</div>' +
-
-    (downloadButtonsHtml ? '<p style="font-size:13px; color:#6b5f54; margin-bottom:8px;">You can also view / download your guides online anytime:</p><div style="margin-bottom:24px;">' + downloadButtonsHtml + '</div>' : '') +
-
-    '<hr style="border:none; border-top:1px solid #e8ded4; margin:32px 0 20px;" />' +
-
-    '<p style="margin:0 0 4px; font-size:15px; color:#4a3f35;">Warm regards,</p>' +
-    '<p style="margin:0 0 2px; font-size:17px; font-weight:bold; color:#2b221a;">Dr. Gargee A. Gadgil</p>' +
-    '<p style="margin:0 0 10px; font-size:13px; color:#7a6d5f; font-style:italic;">Founder, Inner Guidance</p>' +
-    
-    '<table cellpadding="0" cellspacing="0" border="0" style="font-size:13px; color:#5c4e43; line-height:1.8;">' +
-      '<tr><td style="padding-right:8px;">🌐</td><td><a href="https://www.innerharmonywork.in" style="color:#7c3d4a; text-decoration:none; font-weight:600;">Inner Guidance</a></td></tr>' +
-      '<tr><td style="padding-right:8px;">✉️</td><td><a href="mailto:drgargee.heals@gmail.com" style="color:#7c3d4a; text-decoration:none;">drgargee.heals@gmail.com</a></td></tr>' +
-      '<tr><td style="padding-right:8px;">📷</td><td><a href="https://www.instagram.com/drgargee.heals/" style="color:#7c3d4a; text-decoration:none;">@drgargee.heals</a></td></tr>' +
-      '<tr><td style="padding-right:8px;">💬</td><td><a href="https://wa.me/919152155022" style="color:#7c3d4a; text-decoration:none; font-weight:600;">9152155022</a> <span style="color:#8a7d72;">(WhatsApp / Call)</span></td></tr>' +
-    '</table>' +
-
-    '</body></html>';
+function buildEmailHtml_(name, guides, copy, logo) {
+  const safeName = name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const buttons = guides.map(g =>
+    `<a href="${g.url}" style="display:inline-block;margin:4px 6px 4px 0;padding:12px 18px;background:#562f40;color:white;border-radius:24px;text-decoration:none">Download ${g.title} (PDF)</a>`
+  ).join(' ');
+  return `<div style="max-width:560px;margin:auto;padding:28px;background:#fffaf3;color:#512e3a;font:16px/1.6 Georgia,serif">
+    <div style="text-align:center;letter-spacing:3px"><img width="76" height="76" src="${logo}" alt="Lotus and butterfly"><br>INNER GUIDANCE</div>
+    <h2>Hello ${safeName},</h2>
+    <p>Thank you for completing the Inner Guidance assessment. ${copy}</p>
+    <p>${buttons}</p>
+    <p>Warm regards,<br><strong>Dr. Gargee A. Gadgil</strong><br>Founder, <a href="${SITE}">Inner Guidance</a></p>
+    <a href="mailto:drgargee.heals@gmail.com">drgargee.heals@gmail.com</a><br>
+    <a href="https://www.instagram.com/drgargee.heals/">@drgargee.heals</a> ·
+    <a href="https://wa.me/919152155022">9152155022 (WhatsApp / Call)</a>
+  </div>`;
 }
